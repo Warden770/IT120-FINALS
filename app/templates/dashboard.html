@@ -3,18 +3,32 @@
 {% block title %}Dashboard{% endblock %}
 {% block content %}
 <div class="page-head">
-  <h1>Dashboard</h1>
+  <div>
+    <p class="eyebrow">Circulation desk · {{ today|day }}</p>
+    <h1>Dashboard</h1>
+  </div>
   <a class="button primary" href="{{ url_for('pages.loan_form') }}">Lend a book</a>
 </div>
 
-<dl class="counts">
-  <div><dt>Book titles</dt><dd>{{ title_count }}</dd></div>
-  <div><dt>Copies available</dt><dd>{{ available_count }}</dd></div>
-  <div><dt>Copies on loan</dt><dd>{{ open_loans|length }}</dd></div>
-  <div class="{{ 'late' if overdue_count }}"><dt>Overdue</dt><dd>{{ overdue_count }}</dd></div>
-</dl>
+<nav class="ledger" aria-label="Library totals">
+  <a href="{{ url_for('pages.books') }}">
+    <span class="ledger-label">Book titles</span><strong>{{ title_count }}</strong><span class="ledger-note">Open catalogue</span>
+  </a>
+  <a href="{{ url_for('pages.books') }}">
+    <span class="ledger-label">Copies available</span><strong>{{ available_count }}</strong><span class="ledger-note">On the shelves</span>
+  </a>
+  <a href="{{ url_for('pages.loans', status='active') }}">
+    <span class="ledger-label">Copies on loan</span><strong>{{ open_loans|length }}</strong><span class="ledger-note">View loans</span>
+  </a>
+  <a href="{{ url_for('pages.loans', status='overdue') }}" {% if overdue_count %}class="late"{% endif %}>
+    <span class="ledger-label">Overdue</span><strong>{{ overdue_count }}</strong><span class="ledger-note">{{ 'Needs follow-up' if overdue_count else 'All on time' }}</span>
+  </a>
+</nav>
 
-<h2>Books to be returned</h2>
+<div class="section-head">
+  <h2>Books to be returned</h2>
+  {% if open_loans %}<span>{{ open_loans|length }} open</span>{% endif %}
+</div>
 {% if open_loans %}
 {{ loan_table(open_loans, today, 'dashboard') }}
 {% elif title_count %}

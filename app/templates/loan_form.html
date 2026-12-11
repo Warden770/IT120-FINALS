@@ -2,7 +2,12 @@
 {% from "_macros.html" import csrf with context %}
 {% block title %}Lend a book{% endblock %}
 {% block content %}
-<h1>Lend a book</h1>
+<div class="page-head">
+  <div>
+    <p class="eyebrow"><a href="{{ url_for('pages.loans') }}">Loans</a> / New loan</p>
+    <h1>Lend a book</h1>
+  </div>
+</div>
 {% if books and members %}
 <form class="panel" method="post" action="{{ url_for('pages.loan_form') }}">
   {{ csrf() }}

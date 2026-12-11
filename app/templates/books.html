@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf, search_box with context %}
-{% block title %}Books{% endblock %}
+{% block title %}Books{% if search %}: “{{ search }}”{% endif %}{% endblock %}
 {% block content %}
 <div class="page-head">
-  <h1>Books</h1>
+  <div>
+    <p class="eyebrow">Catalogue</p>
+    <h1>Books</h1>
+  </div>
   <a class="button primary" href="{{ url_for('pages.book_form') }}">Add book</a>
 </div>
-{{ search_box(url_for('pages.books'), search, 'Title, author, ISBN or category') }}
+{{ search_box(url_for('pages.books'), search, 'Title, author, ISBN or category', books|length) }}
 
 {% if books %}
 <div class="table-wrap">
@@ -21,7 +24,7 @@
         <td>{{ book.author }}</td>
         <td class="date">{{ book.isbn }}</td>
         <td>{{ book.category or '—' }}</td>
-        <td {% if not book.available %}class="late"{% endif %}>{{ book.available }} of {{ book.total_copies }}</td>
+        <td><span class="count {{ 'late' if not book.available }}">{{ book.available }} of {{ book.total_copies }}</span></td>
         <td class="actions">
           {% if book.available %}<a class="button" href="{{ url_for('pages.loan_form', book_id=book.id) }}" aria-label="Lend {{ book.title }}">Lend</a>{% endif %}
           <a class="button" href="{{ url_for('pages.book_form', book_id=book.id) }}" aria-label="Edit {{ book.title }}">Edit</a>

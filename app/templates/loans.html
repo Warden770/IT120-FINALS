@@ -1,9 +1,12 @@
 {% extends "base.html" %}
 {% from "_macros.html" import loan_table with context %}
-{% block title %}Loans{% endblock %}
+{% block title %}Loans: {{ filters[status] }}{% endblock %}
 {% block content %}
 <div class="page-head">
-  <h1>Loans</h1>
+  <div>
+    <p class="eyebrow">Circulation</p>
+    <h1>Loans</h1>
+  </div>
   <a class="button primary" href="{{ url_for('pages.loan_form') }}">Lend a book</a>
 </div>
 <nav class="filters" aria-label="Filter loans">

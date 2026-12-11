@@ -1,9 +1,14 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf with context %}
 {% set heading = 'Edit member' if member_id else 'Add member' %}
-{% block title %}{{ heading }}{% endblock %}
+{% block title %}{{ heading }}{% if member_id and values.name %}: {{ values.name }}{% endif %}{% endblock %}
 {% block content %}
-<h1>{{ heading }}</h1>
+<div class="page-head">
+  <div>
+    <p class="eyebrow"><a href="{{ url_for('pages.members') }}">Members</a> / {{ 'Edit entry' if member_id else 'New entry' }}</p>
+    <h1>{{ heading }}</h1>
+  </div>
+</div>
 <form class="panel" method="post">
   {{ csrf() }}
   <label>Name <input name="name" value="{{ values.name }}" maxlength="200" required></label>

@@ -1,7 +1,11 @@
 {% extends "base.html" %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
-<h1>{{ title }}</h1>
-<p>{{ message }}</p>
-<p><a href="{{ url_for('pages.dashboard') }}">Go to the dashboard</a></p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Library Desk</p>
+    <h1>{{ title }}</h1>
+  </div>
+</div>
+<p class="empty">{{ message }} <a href="{{ url_for('pages.dashboard') }}">Go to the dashboard</a>.</p>
 {% endblock %}

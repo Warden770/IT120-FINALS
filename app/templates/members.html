@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf, search_box with context %}
-{% block title %}Members{% endblock %}
+{% block title %}Members{% if search %}: “{{ search }}”{% endif %}{% endblock %}
 {% block content %}
 <div class="page-head">
-  <h1>Members</h1>
+  <div>
+    <p class="eyebrow">Borrowers</p>
+    <h1>Members</h1>
+  </div>
   <a class="button primary" href="{{ url_for('pages.member_form') }}">Add member</a>
 </div>
-{{ search_box(url_for('pages.members'), search, 'Name, student number or email') }}
+{{ search_box(url_for('pages.members'), search, 'Name, student number or email', members|length) }}
 
 {% if members %}
 <div class="table-wrap">
@@ -20,7 +23,7 @@
         <td class="primary">{{ member.name }}</td>
         <td class="date">{{ member.student_no }}</td>
         <td>{{ member.email or '—' }}</td>
-        <td>{{ member.borrowed }}</td>
+        <td><span class="count {{ 'quiet' if not member.borrowed }}">{{ member.borrowed }}</span></td>
         <td class="actions">
           <a class="button" href="{{ url_for('pages.loan_form', member_id=member.id) }}" aria-label="Lend a book to {{ member.name }}">Lend</a>
           <a class="button" href="{{ url_for('pages.member_form', member_id=member.id) }}" aria-label="Edit {{ member.name }}">Edit</a>

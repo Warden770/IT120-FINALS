@@ -1,11 +1,15 @@
 {% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
 
-{% macro search_box(action, search, label) %}
+{# count: how many rows matched, shown under the box while a search is active #}
+{% macro search_box(action, search, label, count) %}
 <form class="search" action="{{ action }}" method="get" role="search">
   <input type="search" name="q" value="{{ search }}" aria-label="{{ label }}" placeholder="{{ label }}">
   <button>Search</button>
   {% if search %}<a href="{{ action }}">Clear</a>{% endif %}
 </form>
+{% if search and count %}
+<p class="result-count"><strong>{{ count }}</strong> result{{ 's' if count != 1 }} for “{{ search }}”</p>
+{% endif %}
 {% endmacro %}
 
 {# back: the page to show after a return, "dashboard" or a loan filter #}
@@ -18,25 +22,29 @@
     <tbody>
       {% for loan in loans %}
       {% set late = loan.days_overdue(today) %}
+      {% set days_left = (loan.due_on - today).days %}
+      {% set soon = not loan.returned_on and 0 <= days_left <= 2 %}
       <tr>
         <td class="primary">{{ loan.book_title }}</td>
         <td>{{ loan.member_name }}</td>
         <td class="date">{{ loan.borrowed_on|day }}</td>
-        <td><span class="stamp {{ 'late' if late }}">{{ loan.due_on|day }}</span></td>
+        <td><span class="stamp {{ 'returned' if loan.returned_on else 'late' if late else 'soon' if soon }}">{{ loan.due_on|day }}</span></td>
         <td>
-          {% if loan.returned_on %}Returned {{ loan.returned_on|day }}
-          {% elif late %}<strong class="late">{{ late }} day{{ 's' if late != 1 }} overdue</strong>
-          {% elif loan.due_on == today %}Due today
-          {% else %}On loan{% endif %}
+          {% if loan.returned_on %}<span class="tag quiet">Returned {{ loan.returned_on|day }}</span>
+          {% elif late %}<span class="tag late">{{ late }} day{{ 's' if late != 1 }} overdue</span>
+          {% elif days_left == 0 %}<span class="tag soon">Due today</span>
+          {% elif days_left == 1 %}<span class="tag soon">Due tomorrow</span>
+          {% elif soon %}<span class="tag soon">Due in {{ days_left }} days</span>
+          {% else %}<span class="tag">On loan</span>{% endif %}
         </td>
         <td class="actions">
-          {% if not loan.returned_on %}
+          {%- if not loan.returned_on %}
           <form method="post" action="{{ url_for('pages.return_loan', loan_id=loan.id) }}">
             {{ csrf() }}
             <input type="hidden" name="back" value="{{ back }}">
             <button aria-label="Return {{ loan.book_title }} from {{ loan.member_name }}">Return</button>
           </form>
-          {% endif %}
+          {% endif -%}
         </td>
       </tr>
       {% endfor %}
