@@ -185,7 +185,7 @@ input:focus, select:focus { border-color: var(--accent); outline: none; box-shad
 .panel {
   display: grid;
   gap: 20px;
-  max-width: 560px;
+  max-width: 980px;
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: 16px;
