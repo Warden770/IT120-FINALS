@@ -1,0 +1,30 @@
+# Runs the automated tests against a throwaway PostgreSQL database.
+# It never touches the real library data.
+name: library-test
+
+services:
+  tests:
+    build:
+      context: .
+      target: test
+    environment:
+      TEST_DB_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: library
+      POSTGRES_USER: library
+      POSTGRES_HOST_AUTH_METHOD: trust   # no password: private network, no real data
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U library -d library"]
+      interval: 2s
+      timeout: 5s
+      retries: 20

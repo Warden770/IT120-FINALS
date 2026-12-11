@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import loan_table with context %}
+{% block title %}Loans{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Loans</h1>
+  <a class="button primary" href="{{ url_for('pages.loan_form') }}">Lend a book</a>
+</div>
+<nav class="filters" aria-label="Filter loans">
+  {% for key, label in filters.items() %}
+  <a href="{{ url_for('pages.loans', status=key) }}" {% if key == status %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+
+{% if loans %}
+{{ loan_table(loans, today, status) }}
+{% else %}
+<p class="empty">
+  {% if status == 'overdue' %}Nothing is overdue.
+  {% elif status == 'returned' %}No books have been returned yet.
+  {% elif status == 'active' %}No books are on loan.
+  {% else %}No books have been borrowed yet.{% endif %}
+</p>
+{% endif %}
+{% endblock %}

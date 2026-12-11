@@ -1,0 +1,46 @@
+name: library
+
+services:
+  web:
+    build:
+      context: .
+      target: final
+    image: library-system
+    container_name: library-web
+    ports:
+      - "${WEB_PORT:-8080}:8000"   # host port : container port
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Create the .env file first, see README.md}
+      REPOSITORY_BACKEND: ${REPOSITORY_BACKEND:-postgres}
+      DB_HOST: db                  # the service name below, on the Compose network
+      DB_NAME: ${POSTGRES_DB:-library}
+      DB_USER: ${POSTGRES_USER:-library}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Create the .env file first, see README.md}
+      LOAN_DAYS: ${LOAN_DAYS:-7}
+      MAX_ACTIVE_LOANS: ${MAX_ACTIVE_LOANS:-3}
+      TZ: ${TZ:-Asia/Manila}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    container_name: library-db
+    # No "ports": only the web container can reach the database.
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-library}
+      POSTGRES_USER: ${POSTGRES_USER:-library}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create the .env file first, see README.md}
+    volumes:
+      - db_data:/var/lib/postgresql/data           # named volume: keeps the records
+      - ./db/init:/docker-entrypoint-initdb.d:ro   # bind mount: creates the tables
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  db_data:

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf with context %}
+{% set heading = 'Edit member' if member_id else 'Add member' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<form class="panel" method="post">
+  {{ csrf() }}
+  <label>Name <input name="name" value="{{ values.name }}" maxlength="200" required></label>
+  <label>Student number <input name="student_no" value="{{ values.student_no }}" maxlength="200" required></label>
+  <label>Email <span class="hint">Optional</span> <input type="email" name="email" value="{{ values.email }}" maxlength="200"></label>
+  <div class="form-actions">
+    <button class="primary">Save member</button>
+    <a href="{{ url_for('pages.members') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

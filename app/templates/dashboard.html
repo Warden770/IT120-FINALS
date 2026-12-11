@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import loan_table with context %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <a class="button primary" href="{{ url_for('pages.loan_form') }}">Lend a book</a>
+</div>
+
+<dl class="counts">
+  <div><dt>Book titles</dt><dd>{{ title_count }}</dd></div>
+  <div><dt>Copies available</dt><dd>{{ available_count }}</dd></div>
+  <div><dt>Copies on loan</dt><dd>{{ open_loans|length }}</dd></div>
+  <div class="{{ 'late' if overdue_count }}"><dt>Overdue</dt><dd>{{ overdue_count }}</dd></div>
+</dl>
+
+<h2>Books to be returned</h2>
+{% if open_loans %}
+{{ loan_table(open_loans, today, 'dashboard') }}
+{% elif title_count %}
+<p class="empty">Every copy is on the shelf.</p>
+{% else %}
+<p class="empty">The library has no books yet. <a href="{{ url_for('pages.book_form') }}">Add the first book</a>.</p>
+{% endif %}
+{% endblock %}

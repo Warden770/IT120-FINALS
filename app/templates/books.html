@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, search_box with context %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Books</h1>
+  <a class="button primary" href="{{ url_for('pages.book_form') }}">Add book</a>
+</div>
+{{ search_box(url_for('pages.books'), search, 'Title, author, ISBN or category') }}
+
+{% if books %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th><th>Available</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      {% for book in books %}
+      <tr>
+        <td class="primary">{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td class="date">{{ book.isbn }}</td>
+        <td>{{ book.category or '—' }}</td>
+        <td {% if not book.available %}class="late"{% endif %}>{{ book.available }} of {{ book.total_copies }}</td>
+        <td class="actions">
+          {% if book.available %}<a class="button" href="{{ url_for('pages.loan_form', book_id=book.id) }}" aria-label="Lend {{ book.title }}">Lend</a>{% endif %}
+          <a class="button" href="{{ url_for('pages.book_form', book_id=book.id) }}" aria-label="Edit {{ book.title }}">Edit</a>
+          <form method="post" action="{{ url_for('pages.delete_book', book_id=book.id) }}" onsubmit="return confirm('Delete this book?')">
+            {{ csrf() }}
+            <button class="danger" aria-label="Delete {{ book.title }}">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif search %}
+<p class="empty">No books match “{{ search }}”.</p>
+{% else %}
+<p class="empty">No books yet. <a href="{{ url_for('pages.book_form') }}">Add the first book</a>.</p>
+{% endif %}
+{% endblock %}

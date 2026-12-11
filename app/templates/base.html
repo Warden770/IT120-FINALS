@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Library Desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('pages.dashboard') }}">Library Desk</a>
+    <nav aria-label="Main">
+      {% for endpoint, label in [('dashboard', 'Dashboard'), ('books', 'Books'), ('members', 'Members'), ('loans', 'Loans')] %}
+      <a href="{{ url_for('pages.' ~ endpoint) }}"
+         {% if request.endpoint == 'pages.' ~ endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="notice {{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>Records stored in: <strong>{{ storage_name }}</strong></footer>
+</body>
+</html>

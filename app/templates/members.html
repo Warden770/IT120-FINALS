@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, search_box with context %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Members</h1>
+  <a class="button primary" href="{{ url_for('pages.member_form') }}">Add member</a>
+</div>
+{{ search_box(url_for('pages.members'), search, 'Name, student number or email') }}
+
+{% if members %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Student number</th><th>Email</th><th>Books out</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      {% for member in members %}
+      <tr>
+        <td class="primary">{{ member.name }}</td>
+        <td class="date">{{ member.student_no }}</td>
+        <td>{{ member.email or '—' }}</td>
+        <td>{{ member.borrowed }}</td>
+        <td class="actions">
+          <a class="button" href="{{ url_for('pages.loan_form', member_id=member.id) }}" aria-label="Lend a book to {{ member.name }}">Lend</a>
+          <a class="button" href="{{ url_for('pages.member_form', member_id=member.id) }}" aria-label="Edit {{ member.name }}">Edit</a>
+          <form method="post" action="{{ url_for('pages.delete_member', member_id=member.id) }}" onsubmit="return confirm('Delete this member?')">
+            {{ csrf() }}
+            <button class="danger" aria-label="Delete {{ member.name }}">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif search %}
+<p class="empty">No members match “{{ search }}”.</p>
+{% else %}
+<p class="empty">No members yet. <a href="{{ url_for('pages.member_form') }}">Add the first member</a>.</p>
+{% endif %}
+{% endblock %}

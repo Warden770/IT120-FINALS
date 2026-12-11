@@ -1,0 +1,8 @@
+# Only what the image needs. Secrets in .env must never be copied in.
+*
+!requirements.txt
+!requirements-dev.txt
+!wsgi.py
+!app
+!tests
+**/__pycache__

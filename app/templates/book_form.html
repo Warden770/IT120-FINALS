@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf with context %}
+{% set heading = 'Edit book' if book_id else 'Add book' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<form class="panel" method="post">
+  {{ csrf() }}
+  <label>Title <input name="title" value="{{ values.title }}" maxlength="200" required></label>
+  <label>Author <input name="author" value="{{ values.author }}" maxlength="200" required></label>
+  <label>ISBN <input name="isbn" value="{{ values.isbn }}" maxlength="200" required></label>
+  <label>Category <span class="hint">Optional</span> <input name="category" value="{{ values.category }}" maxlength="200"></label>
+  <label>Copies owned <input type="number" name="total_copies" value="{{ values.total_copies or 1 }}" min="1" max="9999" required></label>
+  <div class="form-actions">
+    <button class="primary">Save book</button>
+    <a href="{{ url_for('pages.books') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

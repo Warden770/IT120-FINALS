@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf with context %}
+{% block title %}Lend a book{% endblock %}
+{% block content %}
+<h1>Lend a book</h1>
+{% if books and members %}
+<form class="panel" method="post" action="{{ url_for('pages.loan_form') }}">
+  {{ csrf() }}
+  <label>Book
+    <select name="book_id" required>
+      <option value="">Choose a book</option>
+      {% for book in books %}
+      <option value="{{ book.id }}" {{ 'selected' if book.id == book_id }} {{ 'disabled' if not book.available }}>
+        {{ book.title }} ({{ book.available ~ ' available' if book.available else 'none available' }})
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Member
+    <select name="member_id" required>
+      <option value="">Choose a member</option>
+      {% for member in members %}
+      <option value="{{ member.id }}" {{ 'selected' if member.id == member_id }}>{{ member.name }} ({{ member.student_no }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <p class="hint">Books are due in {{ loan_days }} days. Each member can have up to {{ max_active_loans }} at a time.</p>
+  <div class="form-actions">
+    <button class="primary">Lend book</button>
+    <a href="{{ url_for('pages.loans') }}">Cancel</a>
+  </div>
+</form>
+{% else %}
+<p class="empty">
+  You need at least one book and one member first.
+  {% if not books %}<a href="{{ url_for('pages.book_form') }}">Add a book</a>{% endif %}
+  {% if not members %}<a href="{{ url_for('pages.member_form') }}">Add a member</a>{% endif %}
+</p>
+{% endif %}
+{% endblock %}

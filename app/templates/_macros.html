@@ -1,0 +1,46 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro search_box(action, search, label) %}
+<form class="search" action="{{ action }}" method="get" role="search">
+  <input type="search" name="q" value="{{ search }}" aria-label="{{ label }}" placeholder="{{ label }}">
+  <button>Search</button>
+  {% if search %}<a href="{{ action }}">Clear</a>{% endif %}
+</form>
+{% endmacro %}
+
+{# back: the page to show after a return, "dashboard" or a loan filter #}
+{% macro loan_table(loans, today, back) %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Book</th><th>Borrowed by</th><th>Borrowed</th><th>Due</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      {% for loan in loans %}
+      {% set late = loan.days_overdue(today) %}
+      <tr>
+        <td class="primary">{{ loan.book_title }}</td>
+        <td>{{ loan.member_name }}</td>
+        <td class="date">{{ loan.borrowed_on|day }}</td>
+        <td><span class="stamp {{ 'late' if late }}">{{ loan.due_on|day }}</span></td>
+        <td>
+          {% if loan.returned_on %}Returned {{ loan.returned_on|day }}
+          {% elif late %}<strong class="late">{{ late }} day{{ 's' if late != 1 }} overdue</strong>
+          {% elif loan.due_on == today %}Due today
+          {% else %}On loan{% endif %}
+        </td>
+        <td class="actions">
+          {% if not loan.returned_on %}
+          <form method="post" action="{{ url_for('pages.return_loan', loan_id=loan.id) }}">
+            {{ csrf() }}
+            <input type="hidden" name="back" value="{{ back }}">
+            <button aria-label="Return {{ loan.book_title }} from {{ loan.member_name }}">Return</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
