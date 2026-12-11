@@ -8,9 +8,13 @@
   <link rel="preload" href="{{ url_for('static', filename='fonts/ibm-plex-sans-400.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ url_for('static', filename='fonts/newsreader-roman.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  {# Runs before the first paint, so a collapsed sidebar never flashes open #}
+  {# Runs before the first paint, so a collapsed sidebar or a chosen theme never flashes #}
   <script>
-    try { if (localStorage.getItem("sidebar") === "collapsed") document.documentElement.dataset.sidebar = "collapsed"; } catch (e) {}
+    try {
+      if (localStorage.getItem("sidebar") === "collapsed") document.documentElement.dataset.sidebar = "collapsed";
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch (e) {}
   </script>
 </head>
 <body>
@@ -38,11 +42,18 @@
          {% if request.endpoint == 'pages.' ~ endpoint %}aria-current="page"{% elif section == 'pages.' ~ endpoint %}aria-current="true"{% endif %}><span class="tab" aria-hidden="true">{{ label[0] }}</span><span class="label">{{ label }}</span></a>
       {% endfor %}
     </nav>
+    <div class="sidebar-foot">
 <pre class="shelf" aria-hidden="true">
  _ ___ _  __
 | |   | ||  |  //
 |_|___|_||__|_//_
 =================</pre>
+      <button class="theme-toggle" type="button" aria-pressed="false" title="Dark theme">
+        <span class="theme-icon" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M9.9 7.6A4.4 4.4 0 0 1 4.4 2.1a4.4 4.4 0 1 0 5.5 5.5z"/></svg></span>
+        <span class="label">Dark theme</span>
+        <span class="theme-state" aria-hidden="true"></span>
+      </button>
+    </div>
   </header>
 
   <main id="content">
@@ -73,6 +84,24 @@
       else delete root.dataset.sidebar;
       try { localStorage.setItem("sidebar", collapsed ? "collapsed" : "open"); } catch (e) {}
       showState(collapsed);
+    });
+
+    const themeToggle = document.querySelector(".theme-toggle");
+    const prefersDark = matchMedia("(prefers-color-scheme: dark)");
+    const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : prefersDark.matches;
+
+    function showTheme() {
+      themeToggle.setAttribute("aria-pressed", String(isDark()));
+      themeToggle.title = isDark() ? "Dark theme: on" : "Dark theme: off";
+    }
+
+    showTheme();
+    prefersDark.addEventListener("change", showTheme);
+    themeToggle.addEventListener("click", () => {
+      const theme = isDark() ? "light" : "dark";
+      root.dataset.theme = theme;
+      try { localStorage.setItem("theme", theme); } catch (e) {}
+      showTheme();
     });
   </script>
 </body>
