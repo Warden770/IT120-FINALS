@@ -8,16 +8,6 @@ IT 120 – Integrative Programming and Technologies 2, Final Project
 **Design pattern:** Repository  
 **Full documentation:** [docs/Library-Desk-Documentation.pdf](docs/Library-Desk-Documentation.pdf)
 
-
-## Main Features
-
-| Page | What staff can do |
-|---|---|
-| **Dashboard** | Shows the number of titles, how many copies are available, how many copies are on loan and shows overdue books that are not returned yet by the member, with a list of books that needs to be returned by its borrower. |
-| **Books** | Allows the staff to add, edit and delete books, search (based on the title, author, ISBN or category), and shows how many book copies are available. |
-| **Members** | Allows the staff to add, edit and delete members, search (base on the member’s name, number or email), and shows how many books they have borrowed out. |
-| **Loans** | Shows what books the members borrowed out and allows staff to update its status if the book loaned out is returned. The list is filtered by On loan, Overdue shows overdue books, Returned shows returned books or All for all list. |
-
 ## Run the system
 
 You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine with the Compose plugin), and it must be running. Nothing else has to be installed.
@@ -67,12 +57,14 @@ Keep `.env` private and do not change `POSTGRES_PASSWORD` after the first start,
 
 ## What it does
 
-| Page | Features |
-| --- | --- |
-| Dashboard | Number of titles, available copies, loans and overdue books, with a list of books to be returned |
-| Books | Add, view, search, edit and delete |
-| Members | Add, view, search, edit and delete |
-| Loans | Lend and return books; filter by on loan, overdue or returned |
+## Main Features
+
+| Page | What staff can do |
+|---|---|
+| **Dashboard** | Shows the number of titles, how many copies are available, how many copies are on loan and shows overdue books that are not returned yet by the member, with a list of books that needs to be returned by its borrower. |
+| **Books** | Allows the staff to add, edit and delete books, search (based on the title, author, ISBN or category), and shows how many book copies are available. |
+| **Members** | Allows the staff to add, edit and delete members, search (base on the member’s name, number or email), and shows how many books they have borrowed out. |
+| **Loans** | Shows what books the members borrowed out and allows staff to update its status if the book loaned out is returned. The list is filtered by On loan, Overdue shows overdue books, Returned shows returned books or All for all list. |
 
 Library rules:
 
