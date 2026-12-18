@@ -332,6 +332,7 @@ input:focus, select:focus { border-color: var(--accent); outline: none; box-shad
   background: var(--surface);
   box-shadow: var(--lift);
 }
+.book-form-panel, .member-form-panel, .loan-form-panel { width: 100%; margin-inline: auto; }
 .panel label { display: block; font-size: var(--fs-control); font-weight: 600; line-height: 16px; }
 .panel label input, .panel label select { display: block; margin-top: 6px; font-weight: 400; }
 .panel p { margin: 0; }

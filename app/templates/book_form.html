@@ -9,7 +9,7 @@
     <h1>{{ heading }}</h1>
   </div>
 </div>
-<form class="panel" method="post">
+<form class="panel book-form-panel" method="post">
   {{ csrf() }}
   <label>Title <input name="title" value="{{ values.title }}" maxlength="200" required></label>
   <label>Author <input name="author" value="{{ values.author }}" maxlength="200" required></label>

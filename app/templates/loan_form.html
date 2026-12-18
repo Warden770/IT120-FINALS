@@ -9,7 +9,7 @@
   </div>
 </div>
 {% if books and members %}
-<form class="panel" method="post" action="{{ url_for('pages.loan_form') }}">
+<form class="panel loan-form-panel" method="post" action="{{ url_for('pages.loan_form') }}">
   {{ csrf() }}
   <label>Book
     <select name="book_id" required>
