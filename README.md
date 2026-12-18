@@ -57,7 +57,7 @@ Keep `.env` private and do not change `POSTGRES_PASSWORD` after the first start,
 
 ## What it does
 
-## Main Features
+**Main Features**
 
 | Page | What staff can do |
 |---|---|
@@ -212,3 +212,29 @@ Dockerfile           How the web image is built
 compose.yaml         The web and database services
 compose.test.yaml    The test setup
 ```
+
+## Screenshots
+
+The screenshots below show the main pages and common tasks in Library Desk.
+
+### Dashboard
+
+![Library Desk dashboard](docs/images/dashboard.png)
+
+### Books and members
+
+| Books | Members |
+| --- | --- |
+| ![Books page](docs/images/books.png) | ![Members page](docs/images/members.png) |
+
+### Loans
+
+| Loan list | Lend a book |
+| --- | --- |
+| ![Loans page](docs/images/loans.png) | ![Lend a book form](docs/images/add%20new%20loan.png) |
+
+### Add records
+
+| Add a book | Add a member |
+| --- | --- |
+| ![Add book form](docs/images/add%20books.png) | ![Add member form](docs/images/add%20member.png) |
